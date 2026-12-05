@@ -120,7 +120,16 @@ function iium2021_enqueue_assets() {
 	wp_enqueue_style( 'iium2021', get_stylesheet_uri(), array( 'bootstrap' ), $version );
 
 	// Vanilla JS, no jQuery needed.
-	wp_enqueue_script( 'iium2021-navigation', get_template_directory_uri() . '/js/master.js', array(), $version, true );
+	wp_enqueue_script(
+		'iium2021-navigation',
+		get_template_directory_uri() . '/js/master.js',
+		array(),
+		$version,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'iium2021_enqueue_assets' );
 
@@ -144,7 +153,7 @@ add_filter( 'style_loader_tag', 'iium2021_style_integrity', 10, 2 );
  * Swap the no-js class for js as early as possible (used by the mobile menu CSS).
  */
 function iium2021_js_detection() {
-	echo "<script>document.documentElement.className=document.documentElement.className.replace(/\\bno-js\\b/,'js');</script>\n";
+	wp_print_inline_script_tag( "document.documentElement.className=document.documentElement.className.replace(/\\bno-js\\b/,'js');" );
 }
 add_action( 'wp_head', 'iium2021_js_detection', 0 );
 

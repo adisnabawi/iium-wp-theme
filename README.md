@@ -4,9 +4,9 @@ The first WordPress theme for IIUM, built to keep IIUM websites consistent with 
 
 | | |
 |---|---|
-| Version | 1.4.0 |
-| Requires WordPress | 5.5+ (tested up to 6.7) |
-| Requires PHP | 7.4+ |
+| Version | 1.4.1 |
+| Requires WordPress | 6.5+ (tested up to 7.1) |
+| Requires PHP | 7.4+ (PHP 8.4 is the default and recommended version) |
 | Text domain | `iium2021` |
 | License | GPL-2.0-or-later |
 
@@ -143,6 +143,11 @@ Keep the comment block at the top of `style.scss`. WordPress reads the theme nam
 Recommended at the server or plugin level (outside the theme's scope): HTTPS everywhere, security headers (CSP, HSTS, `X-Content-Type-Options`), disabling XML-RPC if unused, limiting login attempts, and keeping WordPress core and plugins updated.
 
 ## Changelog
+
+### 1.4.1
+- Compatibility: declared tested up to WordPress 7.1, with PHP 8.4 as the default runtime (minimum 7.4). Requires WordPress 6.5 or newer.
+- The navigation script now loads with the `defer` strategy (WordPress 6.3+ script API).
+- The no-js detection script is printed with `wp_print_inline_script_tag()`, which works with a Content Security Policy.
 
 ### 1.4.0
 - New accessible navigation: a single responsive menu (it was rendered twice before), multi-level flyouts, `mega-menu` support, keyboard support and ARIA.
