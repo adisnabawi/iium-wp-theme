@@ -1,0 +1,15 @@
+{
+  "name": "iium-wp-theme",
+  "version": "1.4.0",
+  "private": true,
+  "description": "IIUM 2021 WordPress theme",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "sass --no-source-map --style=expanded style.scss style.css",
+    "watch": "sass --watch --style=expanded style.scss style.css",
+    "zip": "cd .. && zip -r iium-wp-theme.zip iium-wp-theme -x 'iium-wp-theme/.git/*' 'iium-wp-theme/.gitignore' 'iium-wp-theme/.distignore' 'iium-wp-theme/node_modules/*' 'iium-wp-theme/package*.json' 'iium-wp-theme/style.scss' '*.DS_Store' '*.css.map'"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

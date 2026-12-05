@@ -1,26 +1,24 @@
 <?php
 /**
- * The main template file
+ * The main template file.
  *
+ * @package iium2021
  */
 
 get_header();
 ?>
 
-
 <div id="primary" class="content-area">
-		<main id="main" class="site-main container">
-        <?php
-            while (have_posts()) : the_post();
-                $page_title = strtolower(get_the_title());
-                the_title('<h1>','</h1>');
-            ?>
-                <p><?php the_content(); ?><p>
-        <?php endwhile;?>
-        
-        
-		</main>
-	</div><!-- .content-area -->
+	<main id="main" class="site-main container">
+		<?php
+		while ( have_posts() ) :
+			the_post();
+			the_title( '<h1>', '</h1>' );
+			?>
+			<div class="entry-content"><?php the_content(); ?></div>
+		<?php endwhile; ?>
+	</main>
+</div><!-- .content-area -->
 
 <?php
 get_footer();

@@ -3,20 +3,52 @@ Theme Name: IIUM 2021
 Theme URI: https://www.iium.edu.my
 Author: Information Technology Division (adis@iium.edu.my)
 Author URI: https://www.iium.edu.my/itd
-Description: The 2021 theme for IIUM.
-Version: 1.3.3
+Description: The 2021 theme for IIUM. Classic theme with Bootstrap 4 layout, multi-level dropdown and mega menu navigation, and IIUM footer.
+Version: 1.4.0
+Requires at least: 5.5
+Tested up to: 6.7
+Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Tags: beginning the first version
+Tags: custom-logo, custom-menu, featured-images, accessibility-ready
 Text Domain: iium2021
-
 */
+/* Compiled from style.scss — edit the SCSS and run `npm run build`. */
 body {
-  background-color: #f7f7f7;
+  background-color: rgb(247, 247, 247);
 }
 
 .site-content {
   padding-top: 10px;
+}
+
+/* Accessibility helpers */
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute !important;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+.skip-link:focus {
+  background-color: #fff;
+  clip: auto !important;
+  clip-path: none;
+  color: rgb(22, 98, 98);
+  display: block;
+  font-weight: 600;
+  height: auto;
+  left: 6px;
+  padding: 12px 20px;
+  top: 6px;
+  width: auto;
+  z-index: 100000;
 }
 
 #masthead .menu-top img {
@@ -24,67 +56,283 @@ body {
   width: auto;
   margin: 10px;
 }
-#masthead .menu-bottom-mobile {
-  display: none;
-  background-color: #1f8585;
+
+/* -------------------------------------------------------------------------
+ * Primary navigation
+ * ---------------------------------------------------------------------- */
+.main-navigation {
+  background-color: rgb(31, 133, 133);
+  position: relative;
+  z-index: 50;
 }
-#masthead .menu-bottom-mobile ul li {
-  margin: 10px;
-}
-#masthead .menu-bottom {
-  background-color: #1f8585;
-}
-#masthead .menu-bottom ul {
-  padding-left: 0px;
-}
-#masthead .menu-bottom ul li {
-  display: inline-block;
-  margin-right: 20px;
-  margin-bottom: 10px;
-  margin-top: 10px;
-  text-decoration: none;
-  font-weight: 400;
-}
-#masthead .menu-bottom ul li a {
-  color: #fff;
-  text-decoration: none;
-  transition: all 0.5s ease-in-out;
+.main-navigation .main-navigation__inner {
   position: relative;
 }
-#masthead .menu-bottom ul li a:hover {
-  color: black;
+.main-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-#masthead .menu-bottom ul li a:hover::before {
-  width: 100%;
-  transition: all 0.5s ease-in-out;
+.main-navigation a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
 }
-#masthead .menu-bottom ul li ul {
-  position: absolute;
+.main-navigation a:focus-visible,
+.main-navigation button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.main-navigation .menu-toggle {
   display: none;
-  min-width: 200px;
 }
-#masthead .menu-bottom ul li ul li {
-  padding: 7px;
+.main-navigation .submenu-toggle {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
 }
-#masthead .menu-bottom ul li:hover ul {
-  background-color: #292929;
-  width: 150px;
-  display: block;
+.main-navigation .submenu-toggle__icon {
+  border-bottom: 2px solid #fff;
+  border-right: 2px solid #fff;
+  display: inline-block;
+  height: 7px;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s ease-in-out;
+  width: 7px;
 }
-#masthead .menu-bottom ul li:hover ul li {
-  display: block;
-}
-#masthead .menu-bottom ul li:hover ul li a:hover {
-  color: #1f8585;
+.main-navigation .is-open > .submenu-toggle .submenu-toggle__icon {
+  transform: translateY(1px) rotate(-135deg);
 }
 
+/* Desktop */
+@media (min-width: 992px) {
+  .main-navigation .nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .main-navigation .nav-menu > li {
+    align-items: center;
+    display: flex;
+    margin-right: 20px;
+    position: relative;
+  }
+  .main-navigation .nav-menu > li > a {
+    display: block;
+    font-weight: 400;
+    padding: 10px 0;
+  }
+  .main-navigation .nav-menu > li > a:hover, .main-navigation .nav-menu > li > a:focus {
+    color: #000;
+  }
+  .main-navigation .nav-menu > .current-menu-item > a,
+  .main-navigation .nav-menu > .current-menu-ancestor > a {
+    box-shadow: inset 0 -3px 0 #fff;
+  }
+  /* Dropdowns (2nd level) */
+  .main-navigation .sub-menu {
+    background-color: rgb(41, 41, 41);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    display: none;
+    left: 0;
+    min-width: 220px;
+    padding: 6px 0;
+    position: absolute;
+    top: 100%;
+    z-index: 60;
+  }
+  .main-navigation .sub-menu li {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .main-navigation .sub-menu li > a {
+    display: block;
+    flex: 1;
+    padding: 8px 14px;
+  }
+  .main-navigation .sub-menu li > a:hover, .main-navigation .sub-menu li > a:focus {
+    color: rgb(31, 133, 133);
+  }
+  .main-navigation .sub-menu .submenu-toggle {
+    padding: 0 12px;
+  }
+  .main-navigation .sub-menu .submenu-toggle__icon {
+    transform: rotate(-45deg);
+  }
+  .main-navigation .sub-menu .is-open > .submenu-toggle .submenu-toggle__icon {
+    transform: rotate(135deg);
+  }
+  /* Flyouts (3rd level and deeper) */
+  .main-navigation .sub-menu .sub-menu {
+    left: 100%;
+    top: -6px;
+  }
+  .main-navigation .sub-menu .sub-menu.sub-menu--flip {
+    left: auto;
+    right: 100%;
+  }
+  .main-navigation li:hover > .sub-menu,
+  .main-navigation li.is-open > .sub-menu {
+    display: block;
+  }
+  /* Mega menu: add the CSS class "mega-menu" to a top-level item.
+     Its children become column headings, grandchildren the links. */
+  .main-navigation .nav-menu > li.mega-menu {
+    position: static;
+  }
+  .main-navigation .nav-menu > li.mega-menu > .sub-menu {
+    gap: 8px 28px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    left: 15px;
+    padding: 24px 28px;
+    right: 15px;
+  }
+  .main-navigation .nav-menu > li.mega-menu:hover > .sub-menu, .main-navigation .nav-menu > li.mega-menu.is-open > .sub-menu {
+    display: grid;
+  }
+  .main-navigation .nav-menu > li.mega-menu > .sub-menu > li {
+    align-content: flex-start;
+    display: block;
+  }
+  .main-navigation .nav-menu > li.mega-menu > .sub-menu > li > a {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #7fd1d1;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    padding: 6px 0 8px;
+    text-transform: uppercase;
+  }
+  .main-navigation .nav-menu > li.mega-menu > .sub-menu > li > a:hover, .main-navigation .nav-menu > li.mega-menu > .sub-menu > li > a:focus {
+    color: #fff;
+  }
+  .main-navigation .nav-menu > li.mega-menu > .sub-menu > li > .submenu-toggle {
+    display: none;
+  }
+  .main-navigation .nav-menu > li.mega-menu .sub-menu .sub-menu {
+    background: none;
+    box-shadow: none;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    position: static;
+  }
+  .main-navigation .nav-menu > li.mega-menu .sub-menu .sub-menu a {
+    padding: 5px 0;
+  }
+  .main-navigation .nav-menu > li.mega-menu .sub-menu .sub-menu .submenu-toggle {
+    display: none;
+  }
+  /* Mega menu columns with more levels: indent them. */
+  .main-navigation .nav-menu > li.mega-menu .sub-menu .sub-menu .sub-menu {
+    padding-left: 12px;
+  }
+}
+/* Mobile */
+@media (max-width: 991.98px) {
+  .main-navigation .main-navigation__inner {
+    padding-bottom: 6px;
+    padding-top: 6px;
+  }
+  .main-navigation .menu-toggle {
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+    display: flex;
+    margin-left: auto;
+    padding: 0;
+  }
+  .main-navigation .nav-menu {
+    padding-bottom: 14px;
+  }
+  .js .main-navigation .nav-menu {
+    display: none;
+  }
+  .js .main-navigation.is-open .nav-menu {
+    display: block;
+  }
+  .main-navigation li {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .main-navigation li > a {
+    display: block;
+    flex: 1;
+    padding: 10px 0;
+  }
+  .main-navigation li > a:hover, .main-navigation li > a:focus {
+    color: #000;
+  }
+  .main-navigation .submenu-toggle {
+    align-self: stretch;
+    padding: 0 14px;
+  }
+  .main-navigation .sub-menu {
+    flex-basis: 100%;
+    padding-left: 16px;
+  }
+  .js .main-navigation .sub-menu {
+    display: none;
+  }
+  .js .main-navigation li.is-open > .sub-menu {
+    display: block;
+  }
+  .main-navigation .mega-menu > .sub-menu > li > a {
+    font-weight: 600;
+  }
+}
+/* Animated hamburger icon */
+.menu-toggle .line {
+  fill: none;
+  stroke: white;
+  stroke-width: 6;
+  transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-toggle .line1 {
+  stroke-dasharray: 60 207;
+}
+.menu-toggle .line2 {
+  stroke-dasharray: 60 60;
+}
+.menu-toggle .line3 {
+  stroke-dasharray: 60 207;
+}
+.menu-toggle.opened .line1 {
+  stroke-dasharray: 90 207;
+  stroke-dashoffset: -134;
+}
+.menu-toggle.opened .line2 {
+  stroke-dasharray: 1 60;
+  stroke-dashoffset: -30;
+}
+.menu-toggle.opened .line3 {
+  stroke-dasharray: 90 207;
+  stroke-dashoffset: -134;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-navigation *,
+  .menu-toggle .line {
+    transition: none !important;
+  }
+}
+/* -------------------------------------------------------------------------
+ * Footer
+ * ---------------------------------------------------------------------- */
 .site-footer {
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 .footer {
-  background-color: #1f8585bd;
+  background-color: rgba(31, 133, 133, 0.7411764706);
   color: #fff;
   padding-top: 20px;
   padding-bottom: 20px;
@@ -101,41 +349,35 @@ body {
 .footer a:hover {
   color: black;
 }
-.footer a:hover::before {
-  width: 100%;
-  transition: all 0.5s ease-in-out;
-}
-.footer .link-subs ul li {
-  margin-left: -40px;
+.footer .link-subs ul {
   list-style: none;
+  padding-left: 0;
 }
 .footer .link-subs ul li a {
   text-decoration: none;
 }
 
+/* -------------------------------------------------------------------------
+ * Home search
+ * ---------------------------------------------------------------------- */
 .div_search {
   right: 0;
   left: 0;
   background-color: #cac9c9;
 }
 .div_search .iium_search {
-  padding-left: 10%;
-  padding-right: 10%;
-  padding-top: 30px;
-  padding-bottom: 30px;
+  padding: 30px 10%;
 }
 .div_search .iium_search .search {
   width: 70%;
-  border: 0px;
-  outline: none;
-  border-radius: 0px;
+  border: 0;
+  border-radius: 0;
 }
 .div_search .iium_search .btn-search {
-  outline: none;
-  border: 0px;
+  border: 0;
   width: 30%;
-  border-radius: 0px;
-  background-color: #1f8585;
+  border-radius: 0;
+  background-color: rgb(31, 133, 133);
 }
 
 @media only screen and (max-width: 660px) {
@@ -143,87 +385,4 @@ body {
     height: auto !important;
     width: 60%;
   }
-
-  #masthead .menu-bottom {
-    display: none;
-  }
-  #masthead .menu-bottom-mobile {
-    display: block;
-  }
-  #masthead .menu-bottom-mobile .hamburger {
-    margin-top: 10px;
-    margin-left: 10px;
-    margin-right: 10px;
-    color: #fff;
-    font-size: 24px;
-    text-align: right;
-  }
-  #masthead .menu-bottom-mobile .hamburger:hover {
-    cursor: pointer;
-  }
-  #masthead .menu-bottom-mobile .hamburger .menu {
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    padding: 0;
-    margin-left: auto;
-  }
-  #masthead .menu-bottom-mobile .hamburger .menu:focus {
-    outline: none;
-  }
-  #masthead .menu-bottom-mobile .hamburger .line {
-    fill: none;
-    stroke: white;
-    stroke-width: 6;
-    transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  #masthead .menu-bottom-mobile .hamburger .line1 {
-    stroke-dasharray: 60 207;
-    stroke-width: 6;
-  }
-  #masthead .menu-bottom-mobile .hamburger .line2 {
-    stroke-dasharray: 40 60;
-    stroke-width: 6;
-  }
-  #masthead .menu-bottom-mobile .hamburger .line3 {
-    stroke-dasharray: 60 207;
-    stroke-width: 6;
-  }
-  #masthead .menu-bottom-mobile .hamburger .opened .line1 {
-    stroke-dasharray: 90 207;
-    stroke-dashoffset: -134;
-    stroke-width: 6;
-  }
-  #masthead .menu-bottom-mobile .hamburger .opened .line2 {
-    stroke-dasharray: 1 60;
-    stroke-dashoffset: -30;
-    stroke-width: 6;
-  }
-  #masthead .menu-bottom-mobile .hamburger .opened .line3 {
-    stroke-dasharray: 90 207;
-    stroke-dashoffset: -134;
-    stroke-width: 6;
-  }
-  #masthead .menu-bottom-mobile .show-menu {
-    display: none;
-    position: absolute;
-    z-index: 10;
-    background-color: #1f8585;
-    left: 0;
-    right: 0;
-  }
-  #masthead .menu-bottom-mobile .show-menu ul {
-    list-style: none;
-    padding-bottom: 20px;
-  }
-  #masthead .menu-bottom-mobile .show-menu ul a {
-    color: #fff;
-    text-decoration: none;
-  }
-  #masthead .menu-bottom-mobile .show-menu ul a:hover {
-    color: #000;
-  }
 }
-
-/*# sourceMappingURL=style.css.map */

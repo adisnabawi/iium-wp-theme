@@ -1,19 +1,16 @@
 <?php
 /**
- * The template for displaying search results pages
+ * Search results template.
  *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#search-result
- *
- * @package WordPress
- * @subpackage Twenty_Twenty_One
- * @since Twenty Twenty-One 1.0
+ * @package iium2021
  */
 
 get_header();
+?>
 
-if ( have_posts() ) {
-	?>
-	<header class="page-header alignwide container">
+<div class="container">
+<?php if ( have_posts() ) : ?>
+	<header class="page-header alignwide">
 		<h4 class="page-title">
 			<?php
 			printf(
@@ -25,8 +22,9 @@ if ( have_posts() ) {
 		</h4>
 	</header>
 
-	<div class="container">
+	<p>
 		<?php
+		global $wp_query;
 		printf(
 			esc_html(
 				/* translators: %d: the number of search results. */
@@ -40,44 +38,39 @@ if ( have_posts() ) {
 			(int) $wp_query->found_posts
 		);
 		?>
-        <br>
+	</p>
+
+	<div class="card">
+		<div class="card-body">
+			<?php
+			while ( have_posts() ) :
+				the_post();
+				$iium2021_format = get_post_format();
+				if ( 'aside' === $iium2021_format || 'status' === $iium2021_format ) {
+					continue;
+				}
+				the_title( sprintf( '<p class="search-result-title"><a href="%s">', esc_url( get_permalink() ) ), '</a></p>' );
+				echo '<p>' . esc_html( wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_the_content() ) ), 35, '…' ) ) . '</p>';
+			endwhile;
+			?>
+		</div>
 	</div>
 
-    <div class="container">
-    <br>
-    <div class="card">
-        <div class="card-body">
-	<?php
-	while ( have_posts() ) {
-		the_post();
-        $post_format = get_post_format();
-        if ( 'aside' === $post_format || 'status' === $post_format ) {
-            return;
-        }
-        ?>
-        
-            <?php
-            the_title( sprintf( '<p class=""><a href="%s">', esc_url( get_permalink() ) ), '</a></p>' );
-            $char_limit = 200; //character limit
-            $content = $post->post_content; //contents saved in a variable
-            echo '<p>' . substr(strip_tags($content), 0, $char_limit) . '...</p>';
-            ?>   
-    <?php
-	} 
-    ?>
-    </div>
-        </div>
-    </div>
-    <br>
-    <?php
-} else {
-    ?>
-    <div class="container">
-    <h5>No results</h5>
-    <p>Please search again. Thank you.</p>
-    </div>
-    
-    <?php
-}
+	<div class="my-4">
+		<?php
+		the_posts_pagination(
+			array(
+				'prev_text' => esc_html__( 'Previous', 'iium2021' ),
+				'next_text' => esc_html__( 'Next', 'iium2021' ),
+			)
+		);
+		?>
+	</div>
+<?php else : ?>
+	<h5><?php esc_html_e( 'No results', 'iium2021' ); ?></h5>
+	<p><?php esc_html_e( 'Please search again. Thank you.', 'iium2021' ); ?></p>
+<?php endif; ?>
+</div>
 
+<?php
 get_footer();
