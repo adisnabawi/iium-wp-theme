@@ -5,76 +5,83 @@
  * @package iium2021
  */
 
-/**
- * Footer column menu (single level, no fallback page list).
- *
- * @param string $location Menu location.
- */
-$iium2021_footer_menu = static function ( $location ) {
-	wp_nav_menu(
-		array(
-			'theme_location' => $location,
-			'container'      => false,
-			'depth'          => 1,
-			'fallback_cb'    => false,
-		)
-	);
-};
+$iium2021_footer_bg   = iium2021_brand( 'footer_background' );
+$iium2021_footer_logo = iium2021_brand( 'footer_logo' );
+$iium2021_badge       = iium2021_brand( 'footer_badge' );
+$iium2021_email       = iium2021_brand( 'footer_email' );
+$iium2021_phone       = iium2021_brand( 'footer_phone' );
+$iium2021_fax         = iium2021_brand( 'footer_fax' );
 ?>
 	</div><!-- #content -->
 
-	<footer id="colophon" class="site-footer" style="background-image: url(<?php echo esc_url( get_theme_file_uri( '/img/bg.jpg' ) ); ?>);">
-		<div class="site-info footer" style="background-image: url(<?php echo esc_url( get_theme_file_uri( '/img/kerawang.png' ) ); ?>);">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-4 company-info">
-						<?php
-						if ( function_exists( 'the_custom_logo' ) ) {
-							the_custom_logo();
-						}
-						?>
-						<br><br>
+	<?php if ( ! iium2021_elementor_location( 'footer' ) ) : // Elementor Pro Theme Builder footer replaces the theme footer. ?>
+	<footer id="colophon" class="site-footer"<?php echo $iium2021_footer_bg ? ' style="--footer-bg-image: url(' . esc_url( $iium2021_footer_bg ) . ');"' : ''; ?>>
+		<div class="site-footer__main">
+			<div class="site-footer__inner">
 
-						International Islamic University Malaysia <br>
-						P.O. Box 10, 50728 Kuala Lumpur <br> <br>
+				<?php if ( $iium2021_footer_logo ) : ?>
+					<div class="site-footer__brand">
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+							<img src="<?php echo esc_url( $iium2021_footer_logo ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" loading="lazy">
+						</a>
+					</div>
+				<?php endif; ?>
 
-						<b><?php esc_html_e( 'Phone', 'iium2021' ); ?> : </b><a href="tel:+60364216421">(+603) 6421 6421</a> <br>
-						<b><?php esc_html_e( 'Fax', 'iium2021' ); ?> : </b> (+603) 6421 4053 <br>
-						<b><?php esc_html_e( 'Email', 'iium2021' ); ?> : </b> <a href="mailto:webmaster@iium.edu.my">webmaster@iium.edu.my</a>
+				<div class="site-footer__grid">
+					<div class="site-footer__contact">
+						<h2 class="footer-column__title"><?php esc_html_e( 'Contact Us', 'iium2021' ); ?></h2>
+						<ul class="contact-list">
+							<li>
+								<i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+								<address><?php echo nl2br( esc_html( iium2021_brand( 'footer_address' ) ) ); ?></address>
+							</li>
+							<?php if ( $iium2021_phone ) : ?>
+								<li>
+									<i class="fa-solid fa-phone" aria-hidden="true"></i>
+									<span><span class="screen-reader-text"><?php esc_html_e( 'Phone', 'iium2021' ); ?>: </span><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $iium2021_phone ) ); ?>"><?php echo esc_html( $iium2021_phone ); ?></a></span>
+								</li>
+							<?php endif; ?>
+							<?php if ( $iium2021_fax ) : ?>
+								<li>
+									<i class="fa-solid fa-fax" aria-hidden="true"></i>
+									<span><span class="screen-reader-text"><?php esc_html_e( 'Fax', 'iium2021' ); ?>: </span><?php echo esc_html( $iium2021_fax ); ?></span>
+								</li>
+							<?php endif; ?>
+							<?php if ( $iium2021_email ) : ?>
+								<li>
+									<i class="fa-solid fa-envelope" aria-hidden="true"></i>
+									<span><span class="screen-reader-text"><?php esc_html_e( 'Email', 'iium2021' ); ?>: </span><a href="mailto:<?php echo esc_attr( antispambot( $iium2021_email ) ); ?>"><?php echo esc_html( antispambot( $iium2021_email ) ); ?></a></span>
+								</li>
+							<?php endif; ?>
+						</ul>
+
+						<?php if ( $iium2021_badge ) : ?>
+							<img class="site-footer__badge" src="<?php echo esc_url( $iium2021_badge ); ?>" alt="<?php esc_attr_e( 'Malaysia MADANI', 'iium2021' ); ?>" loading="lazy">
+						<?php endif; ?>
 					</div>
 
-					<nav class="col-md-2 link-subs" aria-label="<?php esc_attr_e( 'Students & Parents', 'iium2021' ); ?>">
-						<h6><?php esc_html_e( 'Students & Parents', 'iium2021' ); ?></h6>
-						<?php $iium2021_footer_menu( 'footer-student-parent' ); ?>
-					</nav>
-					<nav class="col-md-2 link-subs" aria-label="<?php esc_attr_e( 'Researchers, Lecturers & Alumni', 'iium2021' ); ?>">
-						<h6><?php esc_html_e( 'Researchers, Lecturers & Alumni', 'iium2021' ); ?></h6>
-						<?php $iium2021_footer_menu( 'footer-researchers-lecturers-alumni' ); ?>
-					</nav>
-					<nav class="col-md-2 link-subs" aria-label="<?php esc_attr_e( 'Business, Government & Related Links', 'iium2021' ); ?>">
-						<h6><?php esc_html_e( 'Business, Government & Related Links', 'iium2021' ); ?></h6>
-						<?php $iium2021_footer_menu( 'footer-business-government' ); ?>
-					</nav>
-					<nav class="col-md-2 link-subs" aria-label="<?php esc_attr_e( 'Others', 'iium2021' ); ?>">
-						<h6><?php esc_html_e( 'Others', 'iium2021' ); ?></h6>
-						<?php $iium2021_footer_menu( 'footer-others' ); ?>
-					</nav>
-
-					<div class="col-md-6">
-						<br>
-						<small>Copyright &copy; International Islamic University Malaysia <?php echo esc_html( wp_date( 'Y' ) ); ?></small>
-					</div>
-					<div class="col-md-6 text-right">
-						<?php
-						if ( function_exists( 'the_privacy_policy_link' ) ) {
-							the_privacy_policy_link( '', '<span role="separator" aria-hidden="true"></span>' );
-						}
-						?>
-					</div>
+					<?php
+					foreach ( array( 'footer-student-parent', 'footer-researchers-lecturers-alumni', 'footer-business-government', 'footer-others' ) as $iium2021_location ) {
+						iium2021_footer_column( $iium2021_location );
+					}
+					?>
 				</div>
 			</div>
-		</div><!-- .site-info -->
+		</div>
+
+		<div class="site-footer__bottom">
+			<div class="site-footer__inner site-footer__bottom-inner">
+				<p class="site-footer__copyright">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> International Islamic University Malaysia. <?php esc_html_e( 'All rights reserved.', 'iium2021' ); ?></p>
+				<?php
+				if ( function_exists( 'the_privacy_policy_link' ) ) {
+					the_privacy_policy_link( '<p class="site-footer__legal">', '</p>' );
+				}
+				iium2021_social_links( 'social-links social-links--footer' );
+				?>
+			</div>
+		</div>
 	</footer><!-- #colophon -->
+	<?php endif; // Elementor footer. ?>
 
 </div><!-- #page -->
 

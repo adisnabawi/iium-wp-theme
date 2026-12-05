@@ -19,43 +19,96 @@
 <div id="page" class="site">
 	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'iium2021' ); ?></a>
 
+	<?php if ( ! iium2021_elementor_location( 'header' ) ) : // Elementor Pro Theme Builder header replaces the theme header. ?>
 	<header id="masthead" class="site-header">
-		<div class="mainmenu">
-			<div class="menu-top container">
+		<div class="topbar">
+			<div class="topbar__inner">
 				<?php
-				if ( function_exists( 'the_custom_logo' ) ) {
-					the_custom_logo();
-				}
+				wp_nav_menu(
+					array(
+						'theme_location' => 'utility',
+						'container'      => 'nav',
+						'container_class' => 'topbar__nav',
+						'container_aria_label' => __( 'Quick links', 'iium2021' ),
+						'menu_class'     => 'topbar__menu',
+						'depth'          => 1,
+						'fallback_cb'    => false,
+					)
+				);
+				iium2021_social_links( 'social-links social-links--topbar' );
 				?>
 			</div>
+		</div>
 
-			<?php if ( has_nav_menu( 'primary' ) ) : ?>
-				<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary menu', 'iium2021' ); ?>">
-					<div class="container main-navigation__inner">
-						<button type="button" class="menu-toggle" aria-controls="primary-menu" aria-expanded="false">
-							<span class="screen-reader-text"><?php esc_html_e( 'Main Menu', 'iium2021' ); ?></span>
-							<svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-								<path class="line line1" d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058" />
-								<path class="line line2" d="M 20,50 H 80" />
-								<path class="line line3" d="M 20,70.999954 H 80.000231 C 80.000231,70.999954 94.498839,71.182648 94.532987,33.288669 94.543142,22.019327 90.966081,18.329754 85.259173,18.331003 79.552261,18.332249 75.000211,25.000058 75.000211,25.000058 L 25.000021,74.999942" />
-							</svg>
-						</button>
-						<?php
-						wp_nav_menu(
-							array(
-								'theme_location' => 'primary',
-								'container'      => false,
-								'menu_id'        => 'primary-menu',
-								'menu_class'     => 'menu nav-menu',
-								'depth'          => IIUM2021_NAV_DEPTH,
-								'fallback_cb'    => false,
-							)
-						);
-						?>
+		<div class="branding-bar">
+			<div class="branding-bar__inner">
+				<div class="site-branding">
+					<?php iium2021_header_logo(); ?>
+				</div>
+				<?php $iium2021_tagline = iium2021_brand( 'header_tagline' ); ?>
+				<?php if ( $iium2021_tagline ) : ?>
+					<div class="site-tagline">
+						<img src="<?php echo esc_url( $iium2021_tagline ); ?>" alt="<?php esc_attr_e( 'Tawhidic Epistemology Leading the Way, Ummatic Excellence Leading the World', 'iium2021' ); ?>">
 					</div>
-				</nav>
-			<?php endif; ?>
+				<?php endif; ?>
+			</div>
 		</div>
 	</header>
+
+	<?php if ( has_nav_menu( 'primary' ) ) : ?>
+		<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary menu', 'iium2021' ); ?>">
+			<div class="main-navigation__inner">
+				<a class="main-navigation__brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+					<?php
+					$iium2021_logo_id  = get_theme_mod( 'custom_logo' );
+					$iium2021_logo_src = $iium2021_logo_id ? wp_get_attachment_image_url( $iium2021_logo_id, 'medium_large' ) : iium2021_brand( 'header_logo' );
+					?>
+					<?php if ( $iium2021_logo_src ) : ?>
+						<img src="<?php echo esc_url( $iium2021_logo_src ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="520" height="150">
+					<?php else : ?>
+						<span><?php bloginfo( 'name' ); ?></span>
+					<?php endif; ?>
+				</a>
+				<button type="button" class="menu-toggle" aria-controls="site-navigation-panel" aria-expanded="false">
+					<span class="menu-toggle__label menu-toggle__label--open"><?php esc_html_e( 'Menu', 'iium2021' ); ?></span>
+					<span class="menu-toggle__label menu-toggle__label--close"><?php esc_html_e( 'Close', 'iium2021' ); ?></span>
+					<span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+				</button>
+				<div class="main-navigation__panel" id="site-navigation-panel">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'menu_id'        => 'primary-menu',
+						'menu_class'     => 'menu nav-menu',
+						'depth'          => IIUM2021_NAV_DEPTH,
+						'fallback_cb'    => false,
+					)
+				);
+				?>
+					<div class="main-navigation__extras">
+						<?php get_search_form(); ?>
+						<?php if ( has_nav_menu( 'utility' ) ) : ?>
+							<p class="main-navigation__heading"><?php esc_html_e( 'Quick links', 'iium2021' ); ?></p>
+							<?php
+							wp_nav_menu(
+								array(
+									'theme_location' => 'utility',
+									'container'      => false,
+									'menu_class'     => 'main-navigation__quicklinks',
+									'depth'          => 1,
+									'fallback_cb'    => false,
+								)
+							);
+							?>
+						<?php endif; ?>
+						<?php iium2021_social_links( 'social-links social-links--panel' ); ?>
+					</div>
+				</div>
+			</div>
+		</nav>
+	<?php endif; ?>
+	<?php endif; // Elementor header. ?>
 
 	<div id="content" class="site-content">

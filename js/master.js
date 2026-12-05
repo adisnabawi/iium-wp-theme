@@ -3,7 +3,8 @@
  *
  * Desktop (> 991px): hover dropdowns, nested flyouts and mega menus, plus
  * keyboard/touch support through the submenu toggle buttons.
- * Mobile (<= 991px): hamburger opens the menu; submenus are accordions.
+ * Mobile (<= 991px): a slim bar whose Menu button opens a full-screen panel
+ * (menu accordions, search, quick links, socials) and locks page scrolling.
  */
 (function () {
 	'use strict';
@@ -61,8 +62,18 @@
 		}
 	}
 
+	// The fixed panel starts right under the bar (which moves with the admin bar).
+	function placePanel() {
+		var bottom = Math.max(0, nav.getBoundingClientRect().bottom);
+		nav.style.setProperty('--iium-nav-bottom', bottom + 'px');
+	}
+
 	function setMenuOpen(open) {
+		if (open) {
+			placePanel();
+		}
 		nav.classList.toggle('is-open', open);
+		document.body.classList.toggle('iium-nav-open', open);
 		if (menuToggle) {
 			menuToggle.classList.toggle('opened', open);
 			menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -135,6 +146,25 @@
 	}
 	document.addEventListener('click', outside);
 	document.addEventListener('focusin', outside);
+
+	// Soft shadow once the page scrolls under the sticky bar.
+	var ticking = false;
+	window.addEventListener('scroll', function () {
+		if (ticking) {
+			return;
+		}
+		ticking = true;
+		window.requestAnimationFrame(function () {
+			nav.classList.toggle('is-scrolled', window.scrollY > 4);
+			ticking = false;
+		});
+	}, { passive: true });
+
+	window.addEventListener('resize', function () {
+		if (nav.classList.contains('is-open')) {
+			placePanel();
+		}
+	});
 
 	// Reset state when switching between mobile and desktop layouts.
 	function onBreakpointChange() {

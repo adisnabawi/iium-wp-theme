@@ -9,3 +9,5 @@ package-lock.json
 style.scss
 *.css.map
 *.zip
+docs
+tools
