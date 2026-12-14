@@ -238,6 +238,9 @@ Recommended at the server or plugin level (outside the theme's scope): HTTPS eve
 
 ## Changelog
 
+### 1.6.3
+- **News cards**: long unbroken words in a title or excerpt (for example a greeting with no spaces) now wrap inside the card on phones instead of running past its edge.
+
 ### 1.6.2
 - **News cards**: fixed a tall featured card that stretched the grid when the story picture was square or portrait. Pictures now fill fixed-height frames, the featured text sits below the picture (no more text over posters), and the side stories have even heights. Refreshed the News screenshot.
 

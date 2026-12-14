@@ -91,7 +91,7 @@ $menus = array(
 			),
 			array( 'Admission', "$home/admissions/" ),
 			array( 'Academic', "$home/academics/" ),
-			array( 'Administration', "$home/administration-centres/" ),
+			array( 'Administration', home_url( '/administration/' ) ),
 			array( 'Directory', "$home/directory/" ),
 			array( 'Research', 'https://research.iium.edu.my/' ),
 			array( 'Contact Info', home_url( '/contact/' ) ),
@@ -379,6 +379,71 @@ if ( is_wp_error( $page_id ) ) {
 	exit( 1 );
 }
 echo "Home page #{$page_id}\n";
+
+/*
+ * Administration page: the divisions directory, listed by the "List of Sites"
+ * plugin from division.iium.edu.my. Created once; later edits are kept.
+ */
+$admin_page = get_page_by_path( 'administration' );
+$admin_page = $admin_page ? $admin_page->ID : 0;
+if ( ! $admin_page ) {
+	$los_id = 1;
+	if ( function_exists( 'iium_los_table_name' ) ) {
+		global $wpdb;
+		$los_table = iium_los_table_name();
+		$los_url   = 'https://division.iium.edu.my/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia';
+		$los_found = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$los_table} WHERE url = %s", $los_url ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		if ( ! $los_found ) {
+			$wpdb->insert(
+				$los_table,
+				array(
+					'url'  => $los_url,
+					'time' => current_time( 'mysql' ),
+				),
+				array( '%s', '%s' )
+			);
+			$los_found = $wpdb->insert_id;
+		}
+		$los_id = (int) $los_found;
+	} else {
+		fwrite( STDERR, "  ! List of Sites plugin is not active: the Administration page will show the raw shortcode.\n" );
+	}
+
+	$admin_page = wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => 'Administration',
+			'post_name'    => 'administration',
+			'post_content' => '<!-- wp:group {"align":"wide"} -->
+<div class="wp-block-group alignwide"><div class="wp-block-group__inner-container"><!-- wp:paragraph -->
+<p>Divisions that support the University\'s administration. Select a division to visit its website.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[iium_list_of_sites id=' . $los_id . ' columns="4" fit="contain" ratio="3:2" description="no" updated="no" search="yes" orderby="name"]
+<!-- /wp:shortcode --></div></div>
+<!-- /wp:group -->',
+		),
+		true
+	);
+	if ( is_wp_error( $admin_page ) ) {
+		fwrite( STDERR, '  ! Administration page: ' . $admin_page->get_error_message() . "\n" );
+		$admin_page = 0;
+	} else {
+		echo "Administration page #{$admin_page}\n";
+	}
+}
+
+// Point the menu item at the page's real permalink (works with plain and pretty permalinks).
+$primary = wp_get_nav_menu_object( 'Primary Menu' );
+if ( $admin_page && $primary ) {
+	foreach ( (array) wp_get_nav_menu_items( $primary->term_id, array( 'post_status' => 'any' ) ) as $nav_item ) {
+		if ( 'Administration' === $nav_item->title ) {
+			update_post_meta( $nav_item->ID, '_menu_item_url', get_permalink( $admin_page ) );
+		}
+	}
+}
 
 /*
  * Site settings + activate theme.

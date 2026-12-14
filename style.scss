@@ -4,7 +4,7 @@ Theme URI: https://www.iium.edu.my
 Author: Information Technology Division (adis@iium.edu.my)
 Author URI: https://www.iium.edu.my/itd
 Description: Official-style IIUM theme: corporate header with top bar and sticky navigation, mega menu, responsive mobile menu, branded footer and block-based front page.
-Version: 1.6.2
+Version: 1.6.3
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1553,6 +1553,7 @@ $mobile-bar: 64px;
 		overflow: hidden;
 		text-transform: none;
 		letter-spacing: normal;
+		overflow-wrap: anywhere;
 		-webkit-box-orient: vertical;
 	}
 
@@ -1565,6 +1566,7 @@ $mobile-bar: 64px;
 		line-height: 1.6;
 		margin: 0 0 16px;
 		overflow: hidden;
+		overflow-wrap: anywhere;
 		-webkit-box-orient: vertical;
 	}
 
