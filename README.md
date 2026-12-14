@@ -238,6 +238,10 @@ Recommended at the server or plugin level (outside the theme's scope): HTTPS eve
 
 ## Changelog
 
+### 1.6.1
+- Contact page: the Pagoh pin now points at the real campus (Pagoh Education Hub), and campus popups show photos with Call and Directions buttons.
+- Works with Evenergy Maps 2.0.1 (security hardening for local data files).
+
 ### 1.6.0
 - **Contact page**: new `tools/seed-contact.php` builds a designed Contact page (info cards, campus cards with tap-to-call and directions, and a campus map using the Evenergy Maps plugin) and points the "Contact Info" menu link at it. Styles under `.iium-contact` in `style.scss`.
 - `seed-content.php` now links "Contact Info" to the local Contact page.

@@ -53,7 +53,7 @@ $campuses = array(
 	array( 'CFS Gambang', 'Centre for Foundation Studies · Pahang', '+609 518 3400', '', 3.7243610, 103.0597276 ),
 	array( 'SASMEC @ IIUM', 'Sultan Ahmad Shah Medical Centre · Kuantan', '+609 591 2500', '', 3.8357618, 103.3041204 ),
 	array( 'ISTAC', 'International Institute of Islamic Thought and Civilisation · Kuala Lumpur', '+603 6421 1200', '', 3.1663729, 101.6743659 ),
-	array( 'Pagoh', 'Johor (location approximate)', '+606 974 2600', '', 2.1397, 102.7436 ),
+	array( 'Pagoh', 'Pagoh Education Hub · Johor', '+606 974 2600', '', 2.1548836, 102.7279725 ),
 );
 $tel = static function ( $n ) {
 	return 'tel:+' . preg_replace( '/\D/', '', $n );
