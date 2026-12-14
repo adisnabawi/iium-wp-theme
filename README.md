@@ -99,7 +99,7 @@ The Home page is ordinary block content. Each section is a Group block with one 
 | `iium-slider` (on a **Gallery** block) | Turns the gallery into the slider. Add, remove and reorder images in the gallery. Use 1330 × 738 images (the iium.edu.my masthead size) with descriptive alt text. Image captions show over the slide, and an image link makes the slide clickable. |
 | `iium-section iium-quicklinks` | Row of icon links (iKNOW, i-First, Whistleblower, Branding) |
 | `iium-section iium-news` | A heading with the class `iium-section-title`, plus an **RSS** block using `https://newsroom.iium.edu.my/index.php/feed/` |
-| `iium-news-cards` (on the **RSS** block) | Shows the feed as news cards: each article's picture (the first image in the post), date, title and excerpt, with the newest story as a large featured card. The feed is cached for an hour. Without the class you get the plain RSS list. |
+| `iium-news-cards` (on the **RSS** block) | Shows the feed as news cards: each article's picture (the first image in the post), date, title and excerpt, with the newest story as a large featured card (picture on top, title and excerpt below) beside two compact stories. The feed is cached for an hour. Without the class you get the plain RSS list. |
 | `iium-section iium-videos` | Deep teal Videos band |
 | `iium-video-grid` (on a Group block inside it) | Grid of YouTube **Embed** blocks: the first video is featured (2 × 2) and the next two stack beside it |
 | `iium-lite-video` (on a YouTube **Embed** block) | Shows the thumbnail, title and a play button, and loads the privacy-enhanced `youtube-nocookie.com` player only on click. Without JavaScript it links to YouTube. The embed caption, if any, replaces the YouTube title. |
@@ -237,6 +237,9 @@ Keep the comment block at the top of `style.scss`. WordPress reads the theme nam
 Recommended at the server or plugin level (outside the theme's scope): HTTPS everywhere, security headers (CSP, HSTS, `X-Content-Type-Options`), disabling XML-RPC if unused, limiting login attempts, and keeping WordPress core and plugins updated.
 
 ## Changelog
+
+### 1.6.2
+- **News cards**: fixed a tall featured card that stretched the grid when the story picture was square or portrait. Pictures now fill fixed-height frames, the featured text sits below the picture (no more text over posters), and the side stories have even heights. Refreshed the News screenshot.
 
 ### 1.6.1
 - Contact page: the Pagoh pin now points at the real campus (Pagoh Education Hub), and campus popups show photos with Call and Directions buttons.
