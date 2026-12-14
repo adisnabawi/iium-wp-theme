@@ -60,15 +60,25 @@ $tel = static function ( $n ) {
 };
 
 /* ---- Map data file (served from uploads, read from disk by the plugin) ---- */
+// Optional photos (Wikimedia Commons, CC BY-SA 4.0). Campuses without one show a text-only card.
+$photos = array(
+	'Gombak'      => array( 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/International_Islamic_University_of_Malaysia_building.jpg/960px-International_Islamic_University_of_Malaysia_building.jpg', 'Photo: Geleparaplu, CC BY-SA 4.0' ),
+	'CFS Gambang' => array( 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/CFS_IIUM_Administration_Building.jpg/960px-CFS_IIUM_Administration_Building.jpg', 'Photo: EmpAhmadK, CC BY-SA 4.0' ),
+);
 $items = array();
 foreach ( $campuses as $c ) {
-	$html = '<p>' . esc_html( $c[1] ) . '</p><p><a href="' . esc_url( $tel( $c[2] ) ) . '">' . esc_html( $c[2] ) . '</a></p>';
-	$items[] = array(
-		'lat'     => $c[4],
-		'long'    => $c[5],
-		'title'   => 'IIUM ' . $c[0],
-		'content' => $html,
+	$item = array(
+		'lat'      => $c[4],
+		'long'     => $c[5],
+		'title'    => 'IIUM ' . $c[0],
+		'subtitle' => $c[1],
+		'phone'    => $c[2],
 	);
+	if ( isset( $photos[ $c[0] ] ) ) {
+		$item['image']  = $photos[ $c[0] ][0];
+		$item['credit'] = $photos[ $c[0] ][1];
+	}
+	$items[] = $item;
 }
 $upload = wp_upload_dir();
 wp_mkdir_p( $upload['basedir'] );
