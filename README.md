@@ -238,6 +238,10 @@ Recommended at the server or plugin level (outside the theme's scope): HTTPS eve
 
 ## Changelog
 
+### 1.6.0
+- **Contact page**: new `tools/seed-contact.php` builds a designed Contact page (info cards, campus cards with tap-to-call and directions, and a campus map using the Evenergy Maps plugin) and points the "Contact Info" menu link at it. Styles under `.iium-contact` in `style.scss`.
+- `seed-content.php` now links "Contact Info" to the local Contact page.
+
 ### 1.5.0
 - **Header redesign**: a top bar with quick links (new **Top Bar Menu** location) and social icons, a clean white branding bar with the full IIUM logo, and a sticky navigation bar matching iium.edu.my (`#17605f`, gold `#e5b27e` active state and underline).
 - **Dropdowns and mega menu** are now white corporate panels with a gold top border, teal column headings and a subtle open animation.

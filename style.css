@@ -5,7 +5,7 @@ Theme URI: https://www.iium.edu.my
 Author: Information Technology Division (adis@iium.edu.my)
 Author URI: https://www.iium.edu.my/itd
 Description: Official-style IIUM theme: corporate header with top bar and sticky navigation, mega menu, responsive mobile menu, branded footer and block-based front page.
-Version: 1.5.0
+Version: 1.6.0
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -2333,5 +2333,129 @@ body {
   .post-navigation .nav-links .nav-next {
     grid-column: 1;
     text-align: left;
+  }
+}
+/* =========================================================================
+ * Contact page (tools/seed-contact.php)
+ * ====================================================================== */
+.iium-contact__lead {
+  color: #5f6b76;
+  font-size: 1.15rem;
+  margin: 0 auto 32px;
+  max-width: 720px;
+  text-align: center;
+}
+.iium-contact h2 {
+  margin-bottom: 20px;
+  margin-top: 56px;
+  text-align: center;
+}
+.iium-contact h2::after {
+  background: #d39e1f;
+  border-radius: 2px;
+  content: "";
+  display: block;
+  height: 3px;
+  margin: 12px auto 0;
+  width: 48px;
+}
+.iium-contact__info, .iium-contact__campuses {
+  display: grid;
+  gap: 20px;
+}
+.iium-contact__info {
+  grid-template-columns: repeat(3, 1fr);
+}
+.iium-contact__campuses {
+  grid-template-columns: repeat(3, 1fr);
+}
+.iium-contact__card, .iium-contact__campus {
+  background: #fff;
+  border: 1px solid #e3e8ea;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 40, 60, 0.05);
+  padding: 26px;
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.iium-contact__card:hover, .iium-contact__campus:hover {
+  box-shadow: 0 12px 32px rgba(15, 40, 60, 0.14);
+  transform: translateY(-2px);
+}
+.iium-contact__card h3, .iium-contact__campus h3 {
+  color: #17605f;
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+}
+.iium-contact__card p, .iium-contact__campus p {
+  margin: 0 0 6px;
+}
+.iium-contact__card a, .iium-contact__campus a {
+  color: #17605f;
+  font-weight: 600;
+}
+.iium-contact__card {
+  text-align: center;
+}
+.iium-contact__icon {
+  align-items: center;
+  background: #17605f;
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  font-size: 1.25rem;
+  height: 54px;
+  justify-content: center;
+  margin-bottom: 14px;
+  width: 54px;
+}
+.iium-contact__fax {
+  color: #5f6b76;
+  font-size: 0.95rem;
+}
+.iium-contact__campus {
+  border-top: 4px solid #d39e1f;
+}
+.iium-contact__campus i {
+  color: #ba7700;
+  margin-right: 6px;
+}
+.iium-contact__area {
+  color: #5f6b76;
+  font-size: 0.95rem;
+  min-height: 2.9em;
+}
+.iium-contact__dir {
+  display: inline-block;
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
+.iium-contact__dir i {
+  color: inherit;
+  margin: 0 0 0 4px;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.iium-contact__dir:hover i {
+  transform: translateX(4px);
+}
+.iium-contact__map {
+  border: 1px solid #e3e8ea;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 40, 60, 0.14);
+  overflow: hidden;
+}
+
+@media (max-width: 991.98px) {
+  .iium-contact__info,
+  .iium-contact__campuses {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 575.98px) {
+  .iium-contact__info,
+  .iium-contact__campuses {
+    grid-template-columns: 1fr;
+  }
+  .iium-contact__area {
+    min-height: 0;
   }
 }

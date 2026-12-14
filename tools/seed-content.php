@@ -94,7 +94,7 @@ $menus = array(
 			array( 'Administration', "$home/administration-centres/" ),
 			array( 'Directory', "$home/directory/" ),
 			array( 'Research', 'https://research.iium.edu.my/' ),
-			array( 'Contact Info', "$home/contact/" ),
+			array( 'Contact Info', home_url( '/contact/' ) ),
 		),
 	),
 	'Top Bar'                => array(
