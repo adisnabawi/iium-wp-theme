@@ -1,10 +1,14 @@
 # IIUM 2021 WordPress Theme
 
+[![CI](https://github.com/adisnabawi/iium-wp-theme/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adisnabawi/iium-wp-theme/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/adisnabawi/iium-wp-theme)](https://github.com/adisnabawi/iium-wp-theme/releases/latest)
+[![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](http://www.gnu.org/licenses/gpl-2.0.html)
+
 The first WordPress theme for IIUM, built to keep IIUM websites consistent with the university design. The design is by OCAP (Office of Communication and Publications). Development is overseen by Adis Nabawi (adis@iium.edu.my / adisazizan@gmail.com).
 
 | | |
 |---|---|
-| Version | 1.5.0 |
+| Version | 1.7.0 |
 | Requires WordPress | 6.5+ (tested up to 7.1) |
 | Requires PHP | 7.4+ (PHP 8.4 is the default and recommended version) |
 | Text domain | `iium2021` |
