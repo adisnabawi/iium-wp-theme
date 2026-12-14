@@ -1,0 +1,103 @@
+name: CI
+
+# Runs on main only: every push to main (including merges). Nothing runs on other branches.
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP lint (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Lint every PHP file
+        run: |
+          find . -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  security:
+    name: WordPress security and compatibility (PHPCS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: cs2pr
+      - name: Install PHPCS, WordPress standards and PHPCompatibility
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --quiet \
+            squizlabs/php_codesniffer wp-coding-standards/wpcs \
+            phpcompatibility/phpcompatibility-wp dealerdirect/phpcodesniffer-composer-installer
+          echo "$(composer global config bin-dir --absolute --quiet)" >> "$GITHUB_PATH"
+      - name: Escaping, nonces, sanitisation, SQL, PHP 7.4+ compatibility
+        run: phpcs --standard=phpcs.xml.dist --report=full
+
+  assets:
+    name: Build, version and script checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: style.css must match style.scss
+        run: |
+          npm run build
+          git diff --exit-code -- style.css || { echo "::error::style.css is out of date. Run npm run build and commit it."; exit 1; }
+      - name: JavaScript syntax
+        run: for f in js/*.js; do node --check "$f"; done
+      - name: Version is consistent (style.scss, style.css, package.json, README)
+        run: |
+          scss=$(sed -n 's/^Version: *//p' style.scss | head -1)
+          css=$(sed -n 's/^Version: *//p' style.css | head -1)
+          pkg=$(node -p "require('./package.json').version")
+          readme=$(sed -n 's/^### \([0-9][0-9.]*\).*/\1/p' README.md | head -1)
+          echo "style.scss=$scss style.css=$css package.json=$pkg README=$readme"
+          [ "$scss" = "$css" ] && [ "$scss" = "$pkg" ] && [ "$scss" = "$readme" ] || { echo "::error::Version mismatch"; exit 1; }
+      - name: Theme header has required fields
+        run: |
+          for k in "Theme Name" "Version" "Requires at least" "Requires PHP" "License" "Text Domain"; do
+            grep -q "^$k:" style.scss || { echo "::error::Missing '$k' in style.scss header"; exit 1; }
+          done
+
+  dependencies:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm audit (high and critical)
+        run: npm audit --audit-level=high
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

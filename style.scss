@@ -4,7 +4,7 @@ Theme URI: https://www.iium.edu.my
 Author: Information Technology Division (adis@iium.edu.my)
 Author URI: https://www.iium.edu.my/itd
 Description: Official-style IIUM theme: corporate header with top bar and sticky navigation, mega menu, responsive mobile menu, branded footer and block-based front page.
-Version: 1.6.3
+Version: 1.7.0
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -1922,40 +1922,87 @@ $mobile-bar: 64px;
 /* =========================================================================
  * Page header band (page.php, single.php, listings, 404)
  * ====================================================================== */
+// Kerawang: the pierced-wood lattice and the eight-fold rosette (as on the IIUM crest).
+
 .page-hero {
-	background-color: $nav-bg;
-	background-image: linear-gradient(115deg, rgba($primary-dark, 0.97) 0%, rgba($primary-color, 0.9) 100%), url("img/kerawang.png");
+	background-color: $primary-deep;
+	background-image: linear-gradient(115deg, $primary-deep 0%, $primary-dark 55%, $primary-color 130%);
 	background-position: center;
-	background-size: cover, 420px;
+	background-repeat: no-repeat;
+	background-size: cover;
 	color: #fff;
+	isolation: isolate;
+	overflow: hidden;
+	position: relative;
+
+	// Pierced lattice, fading out towards the title side.
+	&::before {
+		background: url("img/kerawang-lattice.svg") 0 0 / 72px 72px repeat;
+		content: "";
+		inset: 0;
+		-webkit-mask-image: linear-gradient(90deg, transparent 5%, #000 95%);
+		mask-image: linear-gradient(90deg, transparent 5%, #000 95%);
+		opacity: 0.13;
+		pointer-events: none;
+		position: absolute;
+		z-index: -1;
+	}
+
+	// Large rosette half-hidden at the right edge.
+	&::after {
+		aspect-ratio: 1;
+		background: url("img/kerawang-rosette.svg") center / contain no-repeat;
+		content: "";
+		opacity: 0.2;
+		pointer-events: none;
+		position: absolute;
+		right: -120px;
+		top: 50%;
+		transform: translateY(-50%);
+		width: min(460px, 70%);
+		z-index: -1;
+
+		@include mobile {
+			opacity: 0.16;
+			right: -110px;
+			width: 280px;
+		}
+	}
 
 	&--image {
-		background-image: linear-gradient(115deg, rgba($footer-bg, 0.88) 0%, rgba($primary-dark, 0.72) 100%), var(--page-hero-image);
+		background-image: linear-gradient(115deg, rgba($footer-bg, 0.9) 0%, rgba($primary-dark, 0.78) 100%), var(--page-hero-image);
 		background-size: cover;
 	}
 
 	.page-hero__inner {
 		@include inner;
-		padding-bottom: 52px;
+		padding-bottom: 60px;
 		padding-top: 44px;
+
+		@include mobile {
+			padding-bottom: 44px;
+			padding-top: 28px;
+		}
 	}
 
 	.page-hero__title {
 		color: #fff;
-		font-size: clamp(1.9rem, 4vw, 2.75rem);
+		font-size: clamp(1.75rem, 4vw, 2.75rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
 		line-height: 1.2;
 		margin: 14px 0 0;
 		max-width: 920px;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
 
 		&::after {
-			background-color: $accent-gold;
+			background-color: rgba(255, 255, 255, 0.55);
 			content: "";
 			display: block;
-			height: 3px;
-			margin-top: 18px;
-			width: 56px;
+			height: 2px;
+			margin-top: 20px;
+			width: 48px;
 		}
 	}
 
@@ -1981,6 +2028,17 @@ $mobile-bar: 64px;
 	ol {
 		display: flex;
 		flex-wrap: wrap;
+		@include mobile {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			padding-bottom: 4px;
+			scrollbar-width: none;
+			white-space: nowrap;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
 		font-size: 13px;
 		list-style: none;
 		margin: 0;
@@ -2863,5 +2921,635 @@ $mobile-bar: 64px;
 
 	.iium-contact__area {
 		min-height: 0;
+	}
+}
+
+
+/* =========================================================================
+ * Kerawang accents (content, cards, footer) and mobile polish
+ * ====================================================================== */
+.entry-content--page {
+	h2 {
+		border-bottom: 1px solid $border;
+		padding-bottom: 0.4em;
+		position: relative;
+
+		&::after {
+			background-color: $primary-color;
+			bottom: -1px;
+			content: "";
+			height: 2px;
+			left: 0;
+			position: absolute;
+			width: 72px;
+		}
+	}
+
+	// Clean divider with a small teal diamond.
+	hr,
+	.wp-block-separator {
+		background: linear-gradient($border, $border) center / 100% 1px no-repeat;
+		border: 0;
+		height: 12px;
+		margin: 2.75em auto;
+		opacity: 1;
+		overflow: visible;
+		position: relative;
+
+		&::after {
+			background-color: $primary-color;
+			content: "";
+			height: 8px;
+			left: 50%;
+			outline: 6px solid #fff;
+			position: absolute;
+			top: 2px;
+			transform: translateX(-50%) rotate(45deg);
+			width: 8px;
+		}
+	}
+
+	blockquote,
+	.wp-block-quote {
+		position: relative;
+	}
+
+	.wp-block-button__link {
+		min-height: 44px;
+	}
+
+	// Tables scroll sideways instead of breaking the layout.
+	table {
+		@include mobile {
+			display: block;
+			overflow-x: auto;
+			-webkit-overflow-scrolling: touch;
+		}
+	}
+
+	@include mobile {
+		font-size: 1rem;
+		line-height: 1.7;
+		padding-bottom: 48px;
+		padding-top: 32px;
+
+		h2 {
+			font-size: 1.4rem;
+		}
+
+		h3 {
+			font-size: 1.2rem;
+		}
+
+		.wp-block-columns {
+			gap: 1.25em;
+		}
+	}
+}
+
+.entry-content--page iframe,
+.entry-content--page video {
+	max-width: 100%;
+}
+
+// Cards: kerawang lattice on the image placeholder.
+.post-card {
+	position: relative;
+
+	.post-card__placeholder {
+		background: url("img/kerawang-lattice.svg") center / 56px repeat;
+		opacity: 0.22;
+	}
+}
+
+.news-card .news-card__placeholder::after {
+	background: url("img/kerawang-rosette.svg") center / 62% no-repeat;
+	opacity: 0.22;
+}
+
+@include mobile {
+	.listing {
+		padding-bottom: 48px;
+		padding-top: 32px;
+	}
+
+	.post-grid {
+		gap: 20px;
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.post-card {
+		transition: none;
+	}
+}
+
+
+/* =========================================================================
+ * Dark mode (opt-in). Active when <html data-scheme="dark"> (see functions.php).
+ * ====================================================================== */
+$d-bg: #0c1519;
+$d-surface: #131f25;
+$d-surface-2: #192830;
+$d-border: #26373f;
+$d-text: #e3eaec;
+$d-muted: #9db0b8;
+$d-link: #6ccfc9;
+$d-heading: #8fdcd6;
+
+// Switch button + logo swap (light mode defaults).
+.topbar__tools {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+}
+
+.site button.scheme-toggle {
+	align-items: center;
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 50%;
+	color: #fff;
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	height: 30px;
+	justify-content: center;
+	padding: 0;
+	transition: background-color 0.2s $ease, border-color 0.2s $ease;
+	width: 30px;
+
+	&:hover,
+	&:focus-visible {
+		background-color: rgba(255, 255, 255, 0.14);
+		border-color: #fff;
+	}
+
+	.scheme-toggle__sun,
+	.scheme-toggle__text {
+		display: none;
+	}
+
+	.scheme-toggle__text--dark {
+		display: block;
+	}
+
+	.scheme-toggle__moon,
+	.scheme-toggle__sun {
+		font-size: 13px;
+	}
+
+	&.scheme-toggle--bar .scheme-toggle__text {
+		border: 0;
+		clip: rect(1px, 1px, 1px, 1px);
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		padding: 0;
+		position: absolute;
+		width: 1px;
+	}
+
+	// Menu-panel variant: a labelled pill, large touch target.
+	&.scheme-toggle--panel {
+		background-color: transparent;
+		border-color: $border;
+		border-radius: 999px;
+		color: $text;
+		gap: 10px;
+		height: auto;
+		margin-top: 20px;
+		min-height: 48px;
+		padding: 0 20px;
+		width: auto;
+
+		&:hover,
+		&:focus-visible {
+			background-color: #f1f6f6;
+			border-color: $primary-color;
+		}
+
+		.scheme-toggle__text {
+			font-size: 15px;
+			font-weight: 600;
+		}
+
+		.scheme-toggle__text--dark {
+			display: inline;
+		}
+	}
+}
+
+@include desktop {
+	.site button.scheme-toggle--panel {
+		display: none;
+	}
+}
+
+@include mobile {
+	.site button.scheme-toggle--bar {
+		display: none;
+	}
+}
+
+.custom-logo-link--dark,
+.main-navigation__brand .logo-dark {
+	display: none !important;
+}
+
+html[data-scheme="dark"] {
+	color-scheme: dark;
+
+	.scheme-toggle .scheme-toggle__moon {
+		display: none;
+	}
+
+	.scheme-toggle .scheme-toggle__sun {
+		display: inline;
+	}
+
+	.site button.scheme-toggle .scheme-toggle__text--dark {
+		display: none;
+	}
+
+	.site button.scheme-toggle.scheme-toggle--panel .scheme-toggle__text--dark {
+		display: none;
+	}
+
+	.site button.scheme-toggle.scheme-toggle--panel .scheme-toggle__text--light {
+		display: inline;
+	}
+
+	.custom-logo-link--dark,
+	.main-navigation__brand .logo-dark {
+		display: inline-block !important;
+	}
+
+	.custom-logo-link:not(.custom-logo-link--dark),
+	.main-navigation__brand .logo-light {
+		display: none !important;
+	}
+
+	// --- Base surfaces and text
+	body,
+	.site-main--page,
+	.site-main--single,
+	.site-main--full {
+		background-color: $d-bg;
+		color: $d-text;
+	}
+
+	.skip-link:focus {
+		background-color: $d-surface;
+		color: $d-link;
+	}
+
+	// --- Header
+	.topbar {
+		background-color: #081f1f;
+	}
+
+	.branding-bar {
+		background-color: $d-surface;
+		border-bottom-color: $d-border;
+	}
+
+	.main-navigation {
+		background-color: #0f4140;
+	}
+
+	// --- Page header band
+	.page-hero {
+		background-image: linear-gradient(115deg, #071a1a 0%, #0c3534 60%, #11504f 130%);
+
+		&--image {
+			background-image: linear-gradient(115deg, rgba(6, 20, 32, 0.92) 0%, rgba(12, 53, 52, 0.82) 100%), var(--page-hero-image);
+		}
+	}
+
+	// --- Content
+	.entry-content--page {
+		color: $d-text;
+
+		h2,
+		h3,
+		h4,
+		h5 {
+			color: $d-heading;
+		}
+
+		h2 {
+			border-bottom-color: $d-border;
+		}
+
+		a:not(.wp-block-button__link):not(.wp-element-button) {
+			color: $d-link;
+
+			&:hover,
+			&:focus-visible {
+				color: #fff;
+			}
+		}
+
+		blockquote,
+		.wp-block-quote {
+			background-color: $d-surface;
+			color: $d-text;
+
+			cite {
+				color: $d-muted;
+			}
+		}
+
+		figcaption {
+			color: $d-muted;
+		}
+
+		table {
+			th,
+			td {
+				border-color: $d-border;
+			}
+
+			thead th {
+				background-color: $d-surface-2;
+				color: $d-heading;
+			}
+		}
+
+		hr,
+		.wp-block-separator {
+			background-image: linear-gradient($d-border, $d-border);
+
+			&::after {
+				outline-color: $d-bg;
+			}
+		}
+
+		.wp-block-button__link {
+			background-color: #1f8585;
+			color: #fff;
+
+			&:hover {
+				background-color: #26a0a0;
+			}
+		}
+
+		.is-style-outline .wp-block-button__link {
+			background: transparent;
+			border-color: $d-link;
+			color: $d-link;
+		}
+
+		img {
+			opacity: 0.92;
+		}
+	}
+
+	.entry-tags a {
+		background-color: $d-surface-2;
+		color: $d-link;
+
+		&:hover {
+			background-color: #1f8585;
+			color: #fff;
+		}
+	}
+
+	.entry-tags span,
+	.post-navigation .nav-label {
+		color: $d-muted;
+	}
+
+	.post-navigation .nav-links {
+		border-top-color: $d-border;
+
+		.nav-title {
+			color: $d-heading;
+		}
+	}
+
+	// --- Comments and forms
+	.comments-area .comment-body {
+		background-color: $d-surface;
+		border-color: $d-border;
+		color: $d-text;
+	}
+
+	.comments-area .comment-author .fn,
+	.comments-area .comments-title,
+	.comment-reply-title {
+		color: $d-text;
+	}
+
+	.comment-form {
+		input[type="text"],
+		input[type="email"],
+		input[type="url"],
+		textarea {
+			background-color: $d-surface;
+			border-color: $d-border;
+			color: $d-text;
+		}
+	}
+
+	.search-form {
+		background-color: $d-surface;
+		border-color: $d-border;
+
+		.search-form__input {
+			background-color: transparent;
+			color: $d-text;
+
+			&::placeholder {
+				color: $d-muted;
+			}
+		}
+
+		.search-form__button {
+			background-color: #1f8585;
+		}
+	}
+
+	// --- Listings
+	.post-card,
+	.news-card {
+		background-color: $d-surface;
+		border-color: $d-border;
+
+		.post-card__title a,
+		.news-card__title a {
+			color: $d-text;
+
+			&:hover {
+				color: $d-link;
+			}
+		}
+
+		.post-card__meta,
+		.news-card__meta,
+		.post-card__excerpt,
+		.news-card__excerpt {
+			color: $d-muted;
+		}
+	}
+
+	.page-numbers {
+		background-color: $d-surface;
+		border-color: $d-border;
+		color: $d-text;
+
+		&.current {
+			background-color: #1f8585;
+			border-color: #1f8585;
+			color: #fff;
+		}
+	}
+
+	.empty-state h2 {
+		color: $d-heading;
+	}
+
+	// --- Front page
+	.front-page__content {
+		.iium-hero {
+			background: linear-gradient(180deg, #10242b 0%, #0c1a20 100%);
+			color: $d-text;
+
+			.iium-hero__lead h2 {
+				color: $d-heading;
+			}
+		}
+
+		.iium-news {
+			background-color: $d-bg;
+
+			.wp-block-rss .wp-block-rss__item {
+				background: $d-surface;
+			}
+
+			.wp-block-rss .wp-block-rss__item-title a {
+				color: $d-link;
+			}
+
+			.wp-block-rss .wp-block-rss__item-publish-date {
+				color: $d-muted;
+			}
+		}
+
+		.iium-quicklinks h3 a {
+			color: $d-text;
+		}
+
+		.iium-section-title {
+			color: $d-text;
+		}
+
+		.iium-more .wp-block-button__link {
+			background-color: $d-surface-2;
+			color: $d-text;
+		}
+	}
+
+	.site-main--front,
+	.front-page__content {
+		background-color: $d-bg;
+	}
+
+	.front-page__content {
+		.iium-highlights {
+			background: linear-gradient(180deg, #0c1a20 0, #0c1a20 38%, $d-bg 38%, $d-bg 100%);
+		}
+
+		.news-card__date,
+		.news-card__more {
+			color: $d-link;
+		}
+
+		.news-card__title {
+			color: $d-text;
+		}
+
+		.news-card__excerpt {
+			color: $d-muted;
+		}
+
+		.news-card__media {
+			background-color: $d-surface-2;
+		}
+
+		.iium-slider__count {
+			color: $d-muted;
+		}
+
+		.iium-slider__current {
+			color: $d-heading;
+		}
+
+		.iium-slider__progress {
+			background-color: $d-border;
+		}
+
+		.iium-slider__btn {
+			background-color: $d-surface;
+			border-color: $d-border;
+			color: $d-text;
+
+			&:hover {
+				background-color: #1f8585;
+				border-color: #1f8585;
+				color: #fff;
+			}
+		}
+	}
+}
+
+// --- Mobile bar and full-screen panel
+@include mobile {
+	html[data-scheme="dark"] {
+		.main-navigation {
+			background-color: $d-surface;
+			border-bottom-color: $d-border;
+
+			.main-navigation__panel {
+				background-color: $d-surface;
+			}
+
+			li {
+				border-bottom-color: $d-border;
+
+				> a {
+					color: $d-text;
+
+					&:hover,
+					&:focus-visible {
+						color: $d-link;
+					}
+				}
+			}
+
+			.menu-toggle {
+				background-color: $d-surface-2;
+				border-color: $d-border;
+				color: $d-text;
+			}
+
+			.sub-menu a {
+				color: $d-muted;
+			}
+		}
+
+		.site button.scheme-toggle.scheme-toggle--panel {
+			background-color: transparent;
+			border-color: $d-border;
+			color: $d-text;
+
+			&:hover,
+			&:focus-visible {
+				background-color: $d-surface-2;
+				border-color: $d-link;
+			}
+		}
 	}
 }

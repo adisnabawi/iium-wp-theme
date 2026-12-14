@@ -35,7 +35,10 @@
 						'fallback_cb'    => false,
 					)
 				);
+				echo '<div class="topbar__tools">';
 				iium2021_social_links( 'social-links social-links--topbar' );
+				iium2021_scheme_toggle( 'scheme-toggle--bar' );
+				echo '</div>';
 				?>
 			</div>
 		</div>
@@ -64,7 +67,10 @@
 					$iium2021_logo_src = $iium2021_logo_id ? wp_get_attachment_image_url( $iium2021_logo_id, 'medium_large' ) : iium2021_brand( 'header_logo' );
 					?>
 					<?php if ( $iium2021_logo_src ) : ?>
-						<img src="<?php echo esc_url( $iium2021_logo_src ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="520" height="150">
+						<img src="<?php echo esc_url( $iium2021_logo_src ); ?>" class="logo-light" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="520" height="150">
+						<?php if ( iium2021_dark_logo() ) : ?>
+							<img src="<?php echo esc_url( iium2021_dark_logo() ); ?>" class="logo-dark" alt="" width="520" height="150">
+						<?php endif; ?>
 					<?php else : ?>
 						<span><?php bloginfo( 'name' ); ?></span>
 					<?php endif; ?>
@@ -104,6 +110,7 @@
 							?>
 						<?php endif; ?>
 						<?php iium2021_social_links( 'social-links social-links--panel' ); ?>
+						<?php iium2021_scheme_toggle( 'scheme-toggle--panel' ); ?>
 					</div>
 				</div>
 			</div>

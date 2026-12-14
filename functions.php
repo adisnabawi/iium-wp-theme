@@ -364,6 +364,7 @@ function iium2021_branding_defaults() {
 		'header_logo'       => 'https://www.iium.edu.my/wp-content/uploads/2024/02/FULL_IIUM_Official_Logo_Regis_1_Horizontal_CMYK.png',
 		'header_tagline'    => '', // the default header logo already includes the Tawhidic tagline
 		'footer_logo'       => 'https://www.iium.edu.my/wp-content/uploads/2022/06/FULL_IIUM_Official_Logo_Regis_1_Horizontal_WHITE.png',
+		'header_logo_dark'  => 'https://www.iium.edu.my/wp-content/uploads/2022/06/FULL_IIUM_Official_Logo_Regis_1_Horizontal_WHITE.png',
 		'footer_background' => 'https://www.iium.edu.my/wp-content/uploads/2022/06/international_islamic_university_malaysia_midnight_blue_20260810_122746.png',
 		'footer_badge'      => 'https://www.iium.edu.my/wp-content/uploads/elementor/thumbs/MADANI_PUTIH-r6453igz1stc0b9fc8uxllp26fz3mwmqw0v6hem8hg.png',
 		'footer_address'    => "International Islamic University Malaysia\nP.O. Box 10,\n50728 Kuala Lumpur",
@@ -401,6 +402,7 @@ function iium2021_customize_register( $wp_customize ) {
 	$images = array(
 		'header_logo'       => __( 'Header logo (used when no Site Identity logo is set)', 'iium2021' ),
 		'header_tagline'    => __( 'Extra header image, right side (optional)', 'iium2021' ),
+		'header_logo_dark'  => __( 'Header logo for dark mode (light/white artwork)', 'iium2021' ),
 		'footer_logo'       => __( 'Footer logo (white)', 'iium2021' ),
 		'footer_background' => __( 'Footer background', 'iium2021' ),
 		'footer_badge'      => __( 'Footer badge (e.g. Malaysia MADANI)', 'iium2021' ),
@@ -424,6 +426,51 @@ function iium2021_customize_register( $wp_customize ) {
 			)
 		);
 	}
+
+	// Appearance: opt-in dark colour scheme.
+	$wp_customize->add_section(
+		'iium2021_appearance',
+		array(
+			'title'       => __( 'Colour Scheme', 'iium2021' ),
+			'description' => __( 'Light is the default. Dark and Automatic (follows the visitor\'s device) are opt-in.', 'iium2021' ),
+			'priority'    => 31,
+		)
+	);
+	$wp_customize->add_setting(
+		'iium2021_color_scheme',
+		array(
+			'default'           => 'light',
+			'sanitize_callback' => 'iium2021_sanitize_scheme',
+		)
+	);
+	$wp_customize->add_control(
+		'iium2021_color_scheme',
+		array(
+			'label'   => __( 'Site colour scheme', 'iium2021' ),
+			'type'    => 'radio',
+			'section' => 'iium2021_appearance',
+			'choices' => array(
+				'light' => __( 'Light', 'iium2021' ),
+				'dark'  => __( 'Dark', 'iium2021' ),
+				'auto'  => __( 'Automatic (match visitor device)', 'iium2021' ),
+			),
+		)
+	);
+	$wp_customize->add_setting(
+		'iium2021_scheme_toggle',
+		array(
+			'default'           => false,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		)
+	);
+	$wp_customize->add_control(
+		'iium2021_scheme_toggle',
+		array(
+			'label'   => __( 'Show a light/dark switch for visitors', 'iium2021' ),
+			'type'    => 'checkbox',
+			'section' => 'iium2021_appearance',
+		)
+	);
 
 	$texts = array(
 		'footer_address' => array( __( 'Footer address', 'iium2021' ), 'textarea', 'sanitize_textarea_field' ),
@@ -451,10 +498,130 @@ function iium2021_customize_register( $wp_customize ) {
 }
 add_action( 'customize_register', 'iium2021_customize_register' );
 
+
+/* -------------------------------------------------------------------------
+ * Dark mode (opt-in): Customizer "Colour Scheme", optional visitor switch.
+ * The scheme is the data-scheme attribute on <html>, set before first paint.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Sanitize the colour scheme choice.
+ *
+ * @param string $value Value.
+ * @return string
+ */
+function iium2021_sanitize_scheme( $value ) {
+	return in_array( $value, array( 'light', 'dark', 'auto' ), true ) ? $value : 'light';
+}
+
+/**
+ * Configured scheme: light, dark or auto.
+ *
+ * @return string
+ */
+function iium2021_scheme_mode() {
+	return iium2021_sanitize_scheme( get_theme_mod( 'iium2021_color_scheme', 'light' ) );
+}
+
+/**
+ * Whether visitors get the light/dark switch.
+ *
+ * @return bool
+ */
+function iium2021_scheme_toggle_enabled() {
+	return (bool) get_theme_mod( 'iium2021_scheme_toggle', false );
+}
+
+/**
+ * Is any dark mode feature switched on?
+ *
+ * @return bool
+ */
+function iium2021_scheme_active() {
+	return 'light' !== iium2021_scheme_mode() || iium2021_scheme_toggle_enabled();
+}
+
+/**
+ * Set data-scheme before first paint (no flash). A visitor's saved choice wins when the switch is on.
+ */
+function iium2021_scheme_script() {
+	if ( ! iium2021_scheme_active() ) {
+		return;
+	}
+	wp_print_inline_script_tag(
+		sprintf(
+			"(function(d){var m=%s,t=%s,s=null;try{if(t){s=localStorage.getItem('iium-scheme');}}catch(e){}if(s!=='light'&&s!=='dark'){s=null;}var v=s||m;if(v==='auto'){v=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.documentElement.setAttribute('data-scheme',v);})(document);",
+			wp_json_encode( iium2021_scheme_mode() ),
+			iium2021_scheme_toggle_enabled() ? 'true' : 'false'
+		)
+	);
+}
+add_action( 'wp_head', 'iium2021_scheme_script', 0 );
+
+/**
+ * Enqueue the switch script when the visitor switch is on.
+ */
+function iium2021_scheme_assets() {
+	if ( iium2021_scheme_toggle_enabled() ) {
+		wp_enqueue_script( 'iium2021-scheme', get_template_directory_uri() . '/js/scheme.js', array(), wp_get_theme()->get( 'Version' ), true );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'iium2021_scheme_assets' );
+
+/**
+ * Light/dark switch button.
+ *
+ * @param string $class Extra class (scheme-toggle--bar | scheme-toggle--panel).
+ */
+function iium2021_scheme_toggle( $class = '' ) {
+	if ( ! iium2021_scheme_toggle_enabled() ) {
+		return;
+	}
+	printf(
+		'<button type="button" class="scheme-toggle %1$s" aria-pressed="false" aria-label="%2$s" title="%2$s"><i class="fa-solid fa-moon scheme-toggle__moon" aria-hidden="true"></i><i class="fa-solid fa-sun scheme-toggle__sun" aria-hidden="true"></i><span class="scheme-toggle__text scheme-toggle__text--dark">%3$s</span><span class="scheme-toggle__text scheme-toggle__text--light">%4$s</span></button>',
+		esc_attr( $class ),
+		esc_attr__( 'Dark mode', 'iium2021' ),
+		esc_html__( 'Dark mode', 'iium2021' ),
+		esc_html__( 'Light mode', 'iium2021' )
+	);
+}
+
+/**
+ * Dark-mode header logo (second image, shown only in the dark scheme).
+ *
+ * @return string Image URL or empty.
+ */
+function iium2021_dark_logo() {
+	return iium2021_scheme_active() ? iium2021_brand( 'header_logo_dark' ) : '';
+}
+
+/**
+ * Add the dark scheme body class hook for Customizer preview / styling.
+ *
+ * @param string[] $classes Classes.
+ * @return string[]
+ */
+function iium2021_scheme_body_class( $classes ) {
+	if ( iium2021_scheme_active() ) {
+		$classes[] = 'has-color-scheme';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'iium2021_scheme_body_class' );
+
 /**
  * Header logo: Site Identity logo if set, else the branding default.
  */
 function iium2021_header_logo() {
+	$dark = iium2021_dark_logo();
+	if ( $dark ) {
+		printf(
+			'<a href="%1$s" class="custom-logo-link custom-logo-link--dark" rel="home"><img src="%2$s" class="custom-logo" alt="%3$s"></a>',
+			esc_url( home_url( '/' ) ),
+			esc_url( $dark ),
+			esc_attr( get_bloginfo( 'name' ) )
+		);
+	}
 	if ( has_custom_logo() ) {
 		the_custom_logo();
 		return;

@@ -11,3 +11,5 @@ style.scss
 *.zip
 docs
 tools
+.github
+phpcs.xml.dist

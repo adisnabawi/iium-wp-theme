@@ -199,9 +199,12 @@ iium-wp-theme/
 ├── templates/full-width.php ← "Full Width (no page header)" page template
 ├── template-parts/   ← page-header.php (title band + breadcrumbs), card.php (post card)
 ├── js/master.js      ← navigation behaviour (vanilla JS, no jQuery)
+├── js/scheme.js      ← light/dark switch (loaded only when the visitor switch is enabled)
 ├── js/slider.js      ← Gallery → carousel for the `iium-slider` class (loaded only where used)
 ├── js/lite-video.js  ← click-to-play YouTube for `iium-lite-video` embeds (loaded only where used)
-├── img/              ← legacy footer backgrounds
+├── img/              ← Kerawang lattice and rosette SVGs, footer backgrounds
+├── phpcs.xml.dist    ← security and PHP-compatibility ruleset used by CI (not deployed)
+├── .github/          ← CI workflow and Dependabot config (not deployed)
 ├── tools/seed-content.php   ← imports the iium.edu.my menus and Home page (CLI, not deployed)
 └── docs/screenshots/        ← README images (not deployed)
 ```
@@ -219,9 +222,23 @@ npm run zip     # creates ../iium-wp-theme.zip ready to upload
 
 Keep the comment block at the top of `style.scss`. WordPress reads the theme name and version from it after it is compiled into `style.css`.
 
+### Continuous integration
+
+`.github/workflows/ci.yml` runs **only on pushes to `main`** (nothing runs on other branches). All jobs must pass:
+
+| Job | What it checks |
+|---|---|
+| PHP lint | Every PHP file parses on PHP 7.4 (minimum) and 8.4 |
+| Security and compatibility (PHPCS) | WordPress security sniffs: output escaping, nonce verification, sanitised and validated input, prepared SQL, no `eval`/`create_function`, no discouraged or dev functions, plus PHPCompatibility for PHP 7.4+ (ruleset: `phpcs.xml.dist`) |
+| Build, version and script checks | `style.css` matches a fresh build of `style.scss`, JS syntax, theme header fields, and the version is identical in `style.scss`, `style.css`, `package.json` and the README changelog |
+| Dependency audit | `npm audit` fails on high or critical advisories |
+| Secret scan | Gitleaks over the full history |
+
+The workflow has read-only permissions, and Dependabot proposes weekly updates for GitHub Actions and npm packages. To run the PHP checks locally: `composer global require squizlabs/php_codesniffer wp-coding-standards/wpcs phpcompatibility/phpcompatibility-wp dealerdirect/phpcodesniffer-composer-installer`, then `phpcs --standard=phpcs.xml.dist`.
+
 ### Releasing
 
-1. Bump `Version` in `style.scss` and in `package.json`, and add a changelog entry below.
+1. Bump `Version` in `style.scss` and in `package.json`, and add a changelog entry below (CI fails if they disagree).
 2. Run `npm run build` and then `npm run zip`.
 3. Commit, tag `vX.Y.Z`, push with `--follow-tags`, and publish a GitHub release with the zip attached.
 4. To refresh the README screenshots, save them to `docs/screenshots/`. `screenshot.png` (1200×900) is the preview shown in **Appearance → Themes**.
@@ -233,10 +250,17 @@ Keep the comment block at the top of `style.scss`. WordPress reads the theme nam
 - The WordPress version generator meta tag is removed.
 - CDN stylesheets are pinned to a version and verified with SRI.
 - Directory listing is blocked with `index.php` files in the asset folders.
+- CI on `main` enforces these automatically: escaping, nonce and input-sanitisation sniffs, PHP 7.4+ compatibility, dependency audit and a secret scan (see Continuous integration).
 
 Recommended at the server or plugin level (outside the theme's scope): HTTPS everywhere, security headers (CSP, HSTS, `X-Content-Type-Options`), disabling XML-RPC if unused, limiting login attempts, and keeping WordPress core and plugins updated.
 
 ## Changelog
+
+### 1.7.0
+- **Kerawang design**: page headers get a deep teal band with a subtle pierced-lattice pattern and a large eight-fold rosette (echoing the IIUM crest). Headings, separators and cards pick up quiet Kerawang accents, with no loud colours.
+- **Dark mode (opt-in)**: Customizer → Colour Scheme: Light (default), Dark, or Automatic (follows the visitor's device). An optional light/dark switch for visitors (top bar on desktop, menu panel on mobile) remembers their choice, and the scheme is applied before first paint so there is no flash. New "Header logo for dark mode" setting (defaults to the white IIUM logo). Content built in Elementor keeps its own colours.
+- **Mobile polish**: tighter page headers, single-line scrolling breadcrumbs, sideways-scrolling tables, 44px buttons, single-column listings.
+- **CI and security**: GitHub Actions on `main` (PHP lint 7.4/8.4, WordPress security and compatibility PHPCS, build and version consistency, `npm audit`, Gitleaks) and Dependabot.
 
 ### 1.6.3
 - **News cards**: long unbroken words in a title or excerpt (for example a greeting with no spaces) now wrap inside the card on phones instead of running past its edge.
