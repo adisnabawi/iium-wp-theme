@@ -10,6 +10,6 @@
     "zip": "cd .. && zip -r iium-wp-theme.zip iium-wp-theme -x 'iium-wp-theme/.git/*' 'iium-wp-theme/.gitignore' 'iium-wp-theme/.github/*' 'iium-wp-theme/phpcs.xml.dist' 'iium-wp-theme/.distignore' 'iium-wp-theme/node_modules/*' 'iium-wp-theme/package*.json' 'iium-wp-theme/style.scss' 'iium-wp-theme/docs/*' 'iium-wp-theme/tools/*' '*.DS_Store' '*.css.map'"
   },
   "devDependencies": {
-    "sass": "^1.109.0"
+    "sass": "^2.1.0"
   }
 }
